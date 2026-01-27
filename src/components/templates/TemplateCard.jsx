@@ -38,47 +38,33 @@ const TemplateCard = ({ template, onClick, isActive, isApplied }) => {
 
             {/* Main content */}
             <div className="p-5 pl-6 flex-1 flex flex-col">
-                {/* Top row: Category + Expert Validated badge */}
+                {/* Top row: Category */}
                 <div className="flex items-center justify-between mb-3">
-                    <div className={`text-xs font-semibold uppercase tracking-wide ${template.textColor}`}>
+                    <div className={`text-xs font-bold uppercase tracking-wide ${template.textColor}`}>
                         {template.category}
                     </div>
-                    {/* Expert Validated Badge */}
-                    {!isApplied && (
-                        <Badge variant="expert-validated">
-                            Expert Validated
-                        </Badge>
-                    )}
                 </div>
 
-                {/* Company Type - black */}
-                <h3 className="font-semibold text-gray-900 text-lg mb-1">
+                {/* Title (Company Type) */}
+                <h3 className="font-semibold text-gray-900 text-lg leading-tight mb-1">
                     {template.companyType}
                 </h3>
 
-                {/* Company Details */}
-                <p className="text-sm text-gray-500 mb-4">
-                    {template.companyDetails}
-                </p>
-
-                {/* Currently label + badge */}
-                <div className="flex items-center gap-2 mb-4">
-                    <span className="text-xs font-medium text-gray-400 uppercase">Currently:</span>
-                    <span className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-600">
-                        {template.currentTool}
-                    </span>
-                </div>
-
-                {/* Pain Quote - short, with left border */}
-                <div className="border-l-2 border-gray-200 pl-3 mb-4">
-                    <p className="text-gray-600 text-sm italic">
-                        "{template.painQuote}"
+                {/* Searched By Section */}
+                <div className="mb-3">
+                    <div className="text-xs font-bold text-gray-400 uppercase mb-1">
+                        SEARCHED BY:
+                    </div>
+                    <p className="text-sm text-gray-600">
+                        {template.companyDetails}
                     </p>
                 </div>
 
-                {/* Looking For - chips */}
-                <div className="mt-auto">
-                    <div className="text-xs font-medium text-gray-400 uppercase mb-2">Looking for:</div>
+                {/* Key Features Section */}
+                <div className="mb-4">
+                    <div className="text-xs font-bold text-gray-400 uppercase mb-2">
+                        KEY FEATURES:
+                    </div>
                     <div className="flex flex-wrap gap-1.5">
                         {template.lookingFor.map((item, index) => (
                             <span
@@ -90,16 +76,23 @@ const TemplateCard = ({ template, onClick, isActive, isApplied }) => {
                         ))}
                     </div>
                 </div>
+
+                {/* Pain Quote */}
+                <div className="border-l-2 border-gray-200 pl-3 mt-auto">
+                    <p className="text-gray-600 text-sm italic">
+                        "{template.painQuote}"
+                    </p>
+                </div>
             </div>
 
-            {/* Footer CTA - shows value */}
+            {/* Footer CTA */}
             <div className={`
-        px-5 pl-6 py-3 border-t border-gray-100 flex items-center justify-between transition-colors
-        ${isApplied ? 'bg-green-50' : 'bg-gray-50 group-hover:bg-blue-50'}
-      `}>
+                px-5 pl-6 py-3 border-t border-gray-100 flex items-center justify-between transition-colors
+                ${isApplied ? 'bg-green-50' : 'bg-gray-50 group-hover:bg-blue-50'}
+            `}>
                 <div className="flex items-center gap-2">
                     <span className={`text-sm font-medium transition-colors ${isApplied ? 'text-green-600' : 'text-gray-600 group-hover:text-blue-600'}`}>
-                        {isApplied ? 'Template applied' : `Explore ${template.criteriaCount} criteria`}
+                        {isApplied ? 'Template applied' : `Get ${template.criteriaCount} criteria`}
                     </span>
                     {!isApplied && (
                         <span className="text-xs text-gray-400 group-hover:text-blue-400 transition-colors">
